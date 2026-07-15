@@ -46,6 +46,18 @@ It is important to realize that you can customize and extend this language to me
 
 > _Note_:\_ its not required to use `end` instruction at end of each label declaration, but it is maybe usable for sensetive applications.
 
+## Registers Types
+
+there is three type of register:
+
+- **special registers**: special registers are meant to use as output registers, or in other words, results will store on these kind of registers. when `transpile` instruction calls, this instruction uses these registers values.
+
+- **general-purpose registers**: normal registers, these register are used as just processing values and storing them.
+
+- **float registers**: these registers are like _general-purpose_ registers, but with float poiting values (`long double` logic), these registers can only used within _float-supported_ instructions with using `F` prefix, like `Fadd` or `Fsub`.
+
+> _Note:_ by default, `f0`,`f1` and `f2` are used as float registers, but there is an option to customize it (`-f, --float-registers` flag).
+
 ## Language Command Types
 
 Similar to ARM Assembly, this language distinguishes between two primary types of commands:
@@ -67,7 +79,7 @@ Similar to ARM Assembly, this language distinguishes between two primary types o
 
 ## Next step
 
-check [wiki/instruction-set.md](https://github.com/ABPD2001/gama-x/tree/main/wiki/directives-set.md) for directives set.
+check [wiki/instruction-set.md](https://github.com/ABPD2001/protected-wiki/tree/main/wiki/instruction-set.md) for directives set.
 
 ## Author
 

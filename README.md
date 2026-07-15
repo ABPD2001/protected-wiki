@@ -1,4 +1,4 @@
-# Gama-X Programming Language (V1.0.0)
+# Gama-X Intermediate Representation Language (V1.0.0)
 
 Gama-X is a modern intermediate programming language designed as a powerful alternative to traditional logic-less **DSLs (Domain-Specific Languages)** used in industrial automation and machine control systems.
 
@@ -90,7 +90,7 @@ make buildPM
 
 to learn the language fundamentals, start with:
 
-https://github.com/ABPD2001/gama-x/tree/main/wiki/basics.md
+https://github.com/ABPD2001/protected-wiki/tree/main/wiki/basics.md
 
 ## License
 

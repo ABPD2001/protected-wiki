@@ -365,7 +365,7 @@ at the end, use `gxpm version` to get version of package manager, and `gxpm help
 
 ## Next Step
 
-this is end of this documention, but you can check `gx` binary file at [wiki/gx-command](https://github.com/ABPD2001/gama-x/blob/main/wiki/gx-command.md) or Gama-X Language itself at [wiki/basics.md](https://github.com/ABPD2001/gama-x/blob/main/wiki/basics.md).
+this is end of this documention, but you can check `gx` binary file at [wiki/gx-command](https://github.com/ABPD2001/protected-wiki/tree/main/wiki/gx-command.md) or Gama-X Language itself at [wiki/basics.md](https://github.com/ABPD2001/protected-wiki/tree/main/wiki/basics.md).
 
 ## Author
 
