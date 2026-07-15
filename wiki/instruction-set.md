@@ -48,32 +48,40 @@ In Gama-X, processing instructions are classified into the following categories:
 before continue instruction set wiki, there is something way more important all the others and you should know:
 
 ```armasm
-op.<cond> args,args...
+<F>op.<cond> args,args...
 ```
 
 this is syntax of each instruction:
-`op`: instructuin itself.
-`<cond>`: condition of instruction to execute.
-`args`: arguments of instruction.
+
+- `op`: instructuin itself.
+- `<cond>`: condition of instruction to execute.
+- `args`: arguments of instruction.
+- `<F>`: float mode.
+
+float mode targets float point supported registers.
+
+> **Important:** in float mode, general porpuse registers and special registers are unkown, but `mvfr` and `mvrf` instruction are designed to transfer and cast value betwen float-registers and other registers (like general or special purposes).
+
+> _Note:_ all instructions are not float-supported, means using `F` prefix isnt allowed. if it was allowed, in syntax will shown as `<F>` prefix.
 
 check [List of Conditions](#list-of-conditions) for list of all available conditions.
 
 anyway, the following instructions comprise the **arithmetic operations** in Gama-X, as detailed in the table below:
 
-| Instruction | Syntax          | Effect                   | Limit                       | Description                   |
-| :---------- | :-------------- | :----------------------- | :-------------------------- | :---------------------------- |
-| `add`       | `add Rd,Ra, Rb` | `Rd = Ra + Rb`           | No limitation.              | Adds two numbers              |
-| `sub`       | `sub Rd,Ra, Rb` | `Rd = Ra - Rb`           | No limitation.              | Subs two numbers.             |
-| `mul`       | `mul Rd,Ra, Rb` | `Rd = Ra * Rb`           | No limitation.              | Multiplies two numbers        |
-| `div`       | `div Rd,Ra, Rb` | `Rd = Ra / Rb`           | Do not divide by zero.      | Divides two numbers.          |
-| `sqrt`      | `sqrt Rd, Ra`   | `Rd = square root of Ra` | Do not use negetive values. | Square root of number.        |
-| `ln`        | `ln Rd,Ra`      | `Rd = ln(Ra)`            | No limitation.              | Natural logarithm of number.  |
-| `sin`       | `sin Rd,Ra`     | `Rd = sin(Ra)`           | No limitation.              | Sinus of number.              |
-| `sinh`      | `sin Rd,Ra`     | `Rd = sinh(Ra)`          | No limitation.              | Hyperbolic sinus of number.   |
-| `cos`       | `cos Rd,Ra`     | `Rd = cos(Ra)`           | No limitation.              | Cosine of number.             |
-| `cosh`      | `cosh Rd,Ra`    | `Rd = cosh(Ra)`          | No limitation.              | Hyperbolic cosine of number.  |
-| `tan`       | `tan Rd,Ra`     | `Rd = tan(Ra)`           | No limitation.              | Tangent of number.            |
-| `tanh`      | `tanh Rd,Ra`    | `Rd = tanh(Ra)`          | No limitation.              | Hyperbolic tangent of number. |
+| Instruction | Syntax                    | Effect                   | Limit                       | Description                   |
+| :---------- | :------------------------ | :----------------------- | :-------------------------- | :---------------------------- |
+| `add`       | `<F>add.<cond> Rd,Ra, Rb` | `Rd = Ra + Rb`           | No limitation.              | Adds two numbers              |
+| `sub`       | `<F>sub.<cond> Rd,Ra, Rb` | `Rd = Ra - Rb`           | No limitation.              | Subs two numbers.             |
+| `mul`       | `<F>mul.<cond> Rd,Ra, Rb` | `Rd = Ra * Rb`           | No limitation.              | Multiplies two numbers        |
+| `div`       | `<F>div.<cond> Rd,Ra, Rb` | `Rd = Ra / Rb`           | Do not divide by zero.      | Divides two numbers.          |
+| `sqrt`      | `<F>sqrt.<cond> Rd, Ra`   | `Rd = square root of Ra` | Do not use negetive values. | Square root of number.        |
+| `ln`        | `<F>ln.<cond> Rd,Ra`      | `Rd = ln(Ra)`            | No limitation.              | Natural logarithm of number.  |
+| `sin`       | `<F>sin.<cond> Rd,Ra`     | `Rd = sin(Ra)`           | No limitation.              | Sinus of number.              |
+| `sinh`      | `<F>sinh.<cond> Rd,Ra`    | `Rd = sinh(Ra)`          | No limitation.              | Hyperbolic sinus of number.   |
+| `cos`       | `<F>cos.<cond> Rd,Ra`     | `Rd = cos(Ra)`           | No limitation.              | Cosine of number.             |
+| `cosh`      | `<F>cosh.<cond> Rd,Ra`    | `Rd = cosh(Ra)`          | No limitation.              | Hyperbolic cosine of number.  |
+| `tan`       | `<F>tan.<cond> Rd,Ra`     | `Rd = tan(Ra)`           | No limitation.              | Tangent of number.            |
+| `tanh`      | `<F>tanh.<cond> Rd,Ra`    | `Rd = tanh(Ra)`          | No limitation.              | Hyperbolic tangent of number. |
 
 Here is example of each instruction of table:
 
@@ -116,17 +124,17 @@ flr r0,r0
 
 The following instructions comprise the **logical (bitwise) operations** in Gama-X, as detailed in the table below:
 
-| Instruction | Syntax             | Limit          | Description                                                            |
-| :---------- | :----------------- | :------------- | :--------------------------------------------------------------------- |
-| `shif`      | `shf Rd,Ra,op1`    | No limitation  | Implements shifting logic on _`Rd`_ with amount of _`Ra`_.             |
-| `logi`      | `log Rd,Ra,Rb,op1` | No limitation. | Implements logical bitwise operations of _`Ra`_ and _`Rb`_, on _`Rd`_. |
+| Instruction | Syntax                    | Limit          | Description                                                            |
+| :---------- | :------------------------ | :------------- | :--------------------------------------------------------------------- |
+| `shif`      | `shf.<cond> Rd,Ra,op1`    | No limitation  | Implements shifting logic on _`Rd`_ with amount of _`Ra`_.             |
+| `logi`      | `log.<cond> Rd,Ra,Rb,op1` | No limitation. | Implements logical bitwise operations of _`Ra`_ and _`Rb`_, on _`Rd`_. |
 
 ### `shif` Instruction
 
 This instruction is used to perform shifting operations, supporting both left and right shifts. The syntax and functional usage are as follows:
 
 ```armasm
-shf Rd,Ra,Op1
+shf.<cond> Rd,Ra,Op1
 ```
 
 Parameters:
@@ -148,7 +156,7 @@ shif r0,#2,LEFT
 This instruction is used for the implementation of binary operations. The syntax and usage are as follows:
 
 ```armasm
-logi Rd,Ra,Rb,Op1
+logi.<cond> Rd,Ra,Rb,Op1
 ```
 
 Parameters:
@@ -204,11 +212,12 @@ Branch instructions are used to redirect the execution flow from one point to an
 
 ### Instruction table
 
-| Instruction | Syntax                     | Limit                                           | Description                                      |
-| :---------- | :------------------------- | :---------------------------------------------- | :----------------------------------------------- |
-| `call`      | `call.<condition> <label>` | only labels.                                    | change execution flow (_and return_) to a label. |
-| `jmp`       | `jmp.<condition> <label>`  | only labels.                                    | change exection flow (_no return_) to a label    |
-| `cmo`       | `cmp Ra,Rb`                | `Ra` and `Rb` can be literal value or register. | sets condition flags                             |
+| Instruction | Syntax                    | Limit                                                              | Description                                      |
+| :---------- | :------------------------ | :----------------------------------------------------------------- | :----------------------------------------------- |
+| `call`      | `call.<cond> <label>`     | only labels.                                                       | change execution flow (_and return_) to a label. |
+| `jmp`       | `jmp.<cond> <label>`      | only labels.                                                       | change exection flow (_no return_) to a label    |
+| `cmp`       | `<F>cmp.<cond> Ra,Rb`     | `Ra` and `Rb` can be literal value or register.                    | sets condition flags                             |
+| `cmptxt`    | `cmptxt.<cond> txt1,txt2` | `Ra` and `Rb` must be a immidate strings, like("test" or "value"). | sets condition flags                             |
 
 ### `call` Instruction
 
@@ -217,7 +226,7 @@ The `call` instruction is specifically designed to execute a **subroutine** (_la
 Paramters:
 
 - `<label>`: name of label to jump.
-- `<condition>`: condition of jumping, (_like all the other instructions_).
+- `<cond>`: condition of jumping, (_like all the other instructions_).
 
 ### `jmp` Instruction
 
@@ -236,6 +245,7 @@ cmp Ra,Rb
 
 - **`Ra`**: first register _(value1)_.
 - **`Rb`**: second register _(value2)_.
+- **`<F>`**: float mode supported, can be activated with using `F` prefix.
 
 ### `cmptxt` Instruction
 
@@ -243,7 +253,7 @@ The `cmptxt` instruction set flag Z of condition by comparing two strings, _(Z f
 
 ```armasm
 @ Syntax
-cmptxt <string1>,<string2>
+cmptxt.<cond> <string1>,<string2>
 
 @ Example
 cmptxt "test","test"
@@ -258,14 +268,22 @@ _Important:_ if `<string1>` is eqaul to `<string2>`, then `EQ` condition sets, e
 
 Below is the list of available conditions for the `call` instruction:
 
-| Name | Flags     | Description                |
-| :--- | :-------- | :------------------------- |
-| `LE` | `N or Z`  | Less than or equal (<=)    |
-| `LS` | `N`       | Less than (<)              |
-| `GE` | `~N or Z` | Greater than or equal (>=) |
-| `GT` | `~N`      | Greater than (>)           |
-| `EQ` | `Z`       | Equal (==)                 |
-| `NE` | `~Z`      | Not Equal (!=)             |
+| Name  | Flags     | Description                                   |
+| :---- | :-------- | :-------------------------------------------- |
+| `LE`  | `N or Z`  | Less than or equal (<=)                       |
+| `LS`  | `N`       | Less than (<)                                 |
+| `GE`  | `~N or Z` | Greater than or equal (>=)                    |
+| `GT`  | `~N`      | Greater than (>)                              |
+| `EQ`  | `Z`       | Equal (==)                                    |
+| `NE`  | `~Z`      | Not Equal (!=)                                |
+| `FLE` | `N or Z`  | float point logic, Less than or equal (<=)    |
+| `FLS` | `N`       | float point logic, Less than (<)              |
+| `FGE` | `~N or Z` | float point logic, Greater than or equal (>=) |
+| `FGT` | `~N`      | float point logic, Greater than (>)           |
+| `FEQ` | `Z`       | float point logic, Equal (==)                 |
+| `FNE` | `~Z`      | float point logic, Not Equal (!=)             |
+
+> **Important:** there is diffrence betwen `cmp` and `Fcmp` (float mode `cmp`), `cmp` stores results on register with common logic with other registers, but `Fcmp` stores it on `long double` logic register.
 
 > _Note:_ these are same for all instructions.
 
@@ -400,6 +418,8 @@ reset general
 @ reset only general-purpose registers.
 ```
 
+> **Important:** its strongly recomended to use `reset all` before using any registers to make sure all of them are filled with zeros.
+
 - `<action>`: determines which values to reset.
 
 #### list of actions
@@ -408,6 +428,8 @@ reset general
 - `special`: only special registers resets.
 - `all`: both general-purpose and special registers resets.
 - `stack`: reset virtual stack (memory of `pull`/`push` instructions).
+- `fstack`: reset virtual stack (memory of `pull`/`push` instructions).
+- `memory`: reset virtual stack (memory of `pull`/`push` instructions).
 
 ## Memory Instructions
 
@@ -451,7 +473,7 @@ test_label:
 
 ## Next step
 
-check [wiki/advanced-features.md](https://github.com/ABPD2001/gama-x/blob/main/wiki/advanced-features.md) for adavnced features.
+check [wiki/advanced-features.md](https://github.com/ABPD2001/protected-wiki/tree/main/wiki/advanced-features.md) for adavnced features.
 
 ## Author
 

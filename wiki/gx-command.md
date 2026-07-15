@@ -8,6 +8,7 @@
 
 - **[Configuring Output](#configuring-output)**
   - **[Binary Output](#binary-output)**
+  - **[Text Output](#text-output)**
   - **[Linker Output](#linker-output)**
 - **[Manually Setting Registers](#manually-setting-registers)**
   - **[Format of setting registers manually](#format-of-setting-registers-manually)**
@@ -19,13 +20,14 @@ here is options:
 
 - `-o --output`: output path of output file.
 - `-r --repository`: repository to use for applications requested libraries.
-- `-v --values`: initial value for registes (more functional at setting registers manually).
+- `-v --values`: initial value for registes (more functional at setting registers manually, also this flag isnt required).
 - `-g --registers`: name for registers (setting registers manually).
 - `-s --special-registers`: choose special registers by name of registers.
+- `-s --float-registers`: set float registers, there is not option to set initial value for these register, also this register must be just names, not values, also these register should not included before in `-g, --registers` flag.
 - `-b --binary`: output binary instead of text (required to set logic of output).
 - `-l --binary-logics`: logic of binary output, detemining size of chunks and where to put special registers value on it.
+- `-t, --text-output-format`: if you want to customize format of text-based output, then use this flag.
 - `-e --error-format`: set format of errors of application (runtime and pre-compilation time).
-- `-i --ignore-repository`: do not use any repository.
 - `-d --ignore-dependecies`: do not use any dependecy for libraries.
 - `-V --version`: print version of _Gama-X_.
 - `-c --config`: use config file instead of passing arguments and flags via command line.
@@ -63,11 +65,26 @@ gx -s s0,s1,s2
 
 choosen registers must be enetered pastly as register names, also, _you must just select special registers, not re-defining them!_
 
+```bash
+gx -f f0,f1,f2,f3,f4
+# this is an example of manually setting float-registers.
+```
+
+float registers are not required, also they cannot gain initial value, even should not be included in `-g, --registers` list before!
+
 #### Example
 
 ```bash
 gx -g r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,x,y
--v 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 -s x,y
+-v 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 -s x,y ...
+
+# or
+
+gx -g r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,x,y -s x,y ...
+
+# or
+
+gx -g r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,x,y -s x,y -f f0,f1,f2,f3,f4,f5 ...
 ```
 
 in this example, `r0 ~ r14` registers set as _general-purpose_ registers, `x` and `y` set as _special registers_, all initial value set to `0`.
@@ -77,7 +94,9 @@ in this example, `r0 ~ r14` registers set as _general-purpose_ registers, `x` an
 there is two type of output:
 
 - **Linker output**: merged output of code snippets, designed for exporting application for human-readable purposes.
-- **Raw output**: actual output where target driver can read it.
+- **Raw output**: actual output where target driver can read it, raw output itself has two types:
+  - _text-based output_: text-based output, simplest output for simple drivers, but size of output will be inefficient.
+  - _binary output_: binary output, more complex, but faster to read, smaller and more efficient.
 
 ### Binary Output
 
@@ -103,6 +122,16 @@ each element in `-l, --binary-logic` argument, must be a logic state, logic stat
 - `s8`: signed 8-bits.
 
 **order of `-l, --binary-logic` elements must be suitable to `-s, --special-registers` elements**.
+
+### Text Output
+
+text-based output is default type of output, also it doesnt require manaual configuration for output, but there is options:
+
+- `-t, --text-based-output`: set format of output, its important to know this argument must be a file path where contains actual user requested output format, words to replace with actual value of pointed special register must be `<[special register]>` format, here is an example:
+  ```txt
+  <s0> -- <s1> : <time>
+  ```
+  > _Note:_ `s0`, `s1` and `time` are example special registers.
 
 ### Linker Output
 
