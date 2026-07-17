@@ -1,5 +1,7 @@
 # Gama-X Intermediate Representation Language (V1.0.0)
 
+<img src="./assets/icon.png" width="64px" height="64px"/>
+
 Gama-X is a modern intermediate programming language designed as a powerful alternative to traditional logic-less **DSLs (Domain-Specific Languages)** used in industrial automation and machine control systems.
 
 It combines low-level efficiency with high-level logical capabilities, allowing developers to build complex machine workflows without sacrificing performance or determinism.
